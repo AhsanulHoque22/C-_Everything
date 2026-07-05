@@ -1,0 +1,105 @@
+//LIFO= last in first out
+
+//insertion is known as push and deletion is known as pop.
+
+#include<stdio.h>
+
+#define N 5
+
+int stack[N];
+int top=-1;
+
+void push();
+void pop();
+void peek();
+void display();
+
+void main()
+{
+    int ch;
+
+    do
+    {
+        printf("Enter choice for operation: \n1) Push a data. \n2) Pop a data. \n3) Print the top of the stack. \n4) Display the stack. \n");
+        scanf("%d",&ch);
+        switch(ch)
+        {
+            case 1:
+                push();
+                break;
+            case 2:
+                pop();
+                break;
+            case 3:
+                peek();
+                break;
+            case 4:
+                display();
+                break;
+            default:
+                printf("Invalid choice");
+        }
+    }while(ch!=0);
+
+}
+
+
+void push()
+{
+    int x;
+    printf("Enter data: ");
+    scanf("%d", &x);
+
+    if(top == N-1)
+    {
+        printf("Overflow");
+    }
+
+    else
+    {
+        top++;
+        stack[top]=x;
+    }
+}
+
+
+void pop()
+{
+    int item;
+
+    if (top==-1)
+    {
+        printf("Underflow");
+    }
+
+    else
+    {
+        item = stack [top];
+        top--;
+    }
+}
+
+
+void peek()
+{
+    if (top==-1)
+    {
+        printf("Stack is empty");
+    }
+
+    else
+    {
+        printf("%d", stack[top]);
+    }
+}
+
+
+void display()
+{
+    for (int i=top ; i>=0 ; i--)
+    {
+        printf("%d \t", stack[i]);
+    }
+
+    printf("\n");
+}
